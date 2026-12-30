@@ -4,66 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<style>body{margin:0}[hidden]{display:none!important}*{box-sizing:border-box}</style>
 <title>Zarina opamga</title>
-<meta name="claude:search" content="Zarina opaga Yangi yil 2027 tabriknomasi. Qor yog'adi, archa chiroqlari yonadi, sovg'a ochilsa tilaklar va mushakbozlik chiqadi.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@500;700&display=swap">
+<meta name="claude:search" content="Zarina opaga Yangi yil 2027 tabriknomasi. Uchib yurgan so'zlar yig'ilib ismni, 2027 sonini va yurakni hosil qiladi.">
 <style>
-/* bitta ustun: sarlavha, archa, sanoq, sovg'a, tilaklar */
-:root{color-scheme:dark;--bg:#06122b;--bg2:#12386b;--ice:#eef6ff;--gold:#ffd166;--red:#ff4d6d;--glass:#ffffff14}
-body{background:radial-gradient(ellipse at 50% 0,var(--bg2),var(--bg) 70%) fixed var(--bg);color:var(--ice);font:500 17px/1.6 Manrope,system-ui,sans-serif;text-align:center;overflow-x:hidden}
-canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-main{max-width:520px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{font:800 clamp(28px,9vw,46px)/1.2 Unbounded,sans-serif;margin:0;background:linear-gradient(100deg,var(--gold),#fff 45%,var(--red),var(--gold));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:250% 0}}
-h2{font:500 18px Unbounded,sans-serif;margin:6px 0}
-canvas#tree{display:block;width:100%;height:320px}
-.glass{background:var(--glass);border:1px solid #ffffff2b;border-radius:20px;padding:18px;backdrop-filter:blur(10px)}
-#count{font:800 clamp(22px,7vw,32px) Unbounded,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold)}
-button{font:700 18px Manrope,sans-serif;margin:24px 0;padding:14px 30px;border:0;border-radius:99px;background:var(--red);color:#1d0510;cursor:pointer;box-shadow:0 10px 30px #ff4d6d66}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#wish p{margin:0 0 12px}
-#love{font:800 clamp(24px,7.5vw,36px)/1.35 Unbounded,sans-serif;color:var(--gold);margin-top:40px;text-shadow:0 0 24px #ffd16688;text-wrap:balance}
-@media (prefers-reduced-motion:reduce){h1{animation:none}}
+/* to'liq ekran so'zlar sahnasi, pastida qisqa matn */
+:root{color-scheme:dark;--bg:#07040f;--ink:#fff6ea;--gold:#ffd27a}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;font:500 19px/1.5 Georgia,serif;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+p{position:fixed;left:0;right:0;margin:0;padding-inline:24px;text-align:center;pointer-events:none}
+#top{top:calc(env(safe-area-inset-top,0px) + 22px);font-size:15px;opacity:.75}
+#msg{bottom:calc(env(safe-area-inset-bottom,0px) + 40px);font-size:22px;text-shadow:0 2px 12px #000;transition:opacity .7s;text-wrap:balance}
+#msg.last{color:var(--gold);font-size:28px;font-weight:700}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
-<main>
-<h1>Zarina opamga</h1>
-<h2 id="year">Yangi 2027-yil muborak!</h2>
-<canvas id="tree" role="img" aria-label="Chiroqli archa"></canvas>
-<div class="glass"><div id="label">Yangi yilgacha</div><div id="count"></div></div>
-<button id="gift">🎁 Sovg'ani ochish</button>
-<section id="wish" hidden>
-<div class="glass">
-<p>Aziz Zarina opa,</p>
-<p>Yangi yil xonadoningizga quvonch, tinchlik va baraka olib kelsin. Sog'ligingiz mustahkam, kayfiyatingiz doim bayramdagidek bo'lsin.</p>
-<p>Ko'nglingizdagi orzularingiz shu yil birin-ketin amalga oshsin. Sizni xafa qiladigan narsalar eski yilda qolib ketsin.</p>
-<p>Menga doim mehr ko'rsatganingiz uchun rahmat. Sizdek opam borligidan xursandman.</p>
-</div>
-<p id="love">Men sizni yaxshi ko'raman ❤️</p>
-</section>
-</main>
+<canvas id="c" aria-label="Zarina opamga yangi yil tabriknomasi"></canvas>
+<p id="top">Ekranga bosing</p>
+<p id="msg" aria-live="polite">Zarina opamga sovg'a</p>
 <script>
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const fx=$('fx'),f=fx.getContext('2d'),tr=$('tree'),t=tr.getContext('2d');let W,H,TW,snow=[],sparks=[],lights=[];
-function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;fx.width=W*d;fx.height=H*d;f.setTransform(d,0,0,d,0,0);TW=tr.clientWidth;tr.width=TW*d;tr.height=320*d;t.setTransform(d,0,0,d,0,0);
-snow=Array.from({length:calm?40:130},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,v:.4+Math.random()}));
-lights=Array.from({length:60},(_,i)=>{const k=i/60,y=45+k*220,w=12+k*105;return{x:TW/2+Math.sin(i*2.4)*w*.85,y,c:['#ffd166','#ff4d6d','#6ee7ff','#fff'][i%4],p:i}})}
-function tree(ms){t.clearRect(0,0,TW,320);const c=TW/2;t.fillStyle='#7a4a2b';t.fillRect(c-12,268,24,36);
-[[40,130,70],[90,205,100],[150,275,130]].forEach(([a,b,w])=>{const g=t.createLinearGradient(0,a,0,b);g.addColorStop(0,'#2fae7a');g.addColorStop(1,'#0e5c46');t.fillStyle=g;t.beginPath();t.moveTo(c,a-20);t.lineTo(c+w,b);t.quadraticCurveTo(c,b+18,c-w,b);t.fill()});
-for(const l of lights){t.globalAlpha=calm?1:.45+.55*Math.abs(Math.sin(ms/500+l.p));t.fillStyle=t.shadowColor=l.c;t.shadowBlur=10;t.beginPath();t.arc(l.x,l.y,3.5,0,7);t.fill()}
-t.globalAlpha=1;t.fillStyle=t.shadowColor='#ffd166';t.shadowBlur=20;t.font='38px serif';t.textAlign='center';t.fillText('★',c,32);t.shadowBlur=0}
-function boom(){const x=W*(.15+Math.random()*.7),y=H*(.1+Math.random()*.4),c='hsl('+Math.random()*360+' 95% 68%)';for(let i=0;i<48;i++){const a=i/48*6.283,v=1+Math.random()*3;sparks.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:1,c})}}
-function frame(ms){f.clearRect(0,0,W,H);f.fillStyle='#fff';f.globalAlpha=.8;for(const s of snow){s.y+=s.v;s.x+=Math.sin((ms/900)+s.r*5)*.3;if(s.y>H){s.y=-5;s.x=Math.random()*W}f.beginPath();f.arc(s.x,s.y,s.r,0,7);f.fill()}
-for(const p of sparks){p.x+=p.dx;p.y+=p.dy;p.dy+=.035;p.life-=.012;f.globalAlpha=Math.max(p.life,0);f.fillStyle=p.c;f.fillRect(p.x,p.y,3,3)}sparks=sparks.filter(p=>p.life>0);f.globalAlpha=1;tree(ms);requestAnimationFrame(frame)}
-const end=new Date('2027-01-01T00:00:00+05:00');
-function tick(){let s=Math.floor((end-Date.now())/1000);if(s<=0){$('label').textContent='Bayram keldi!';$('count').textContent='🎉 2027 🎉';return}const p=n=>String(n).padStart(2,'0'),d=Math.floor(s/86400);$('count').textContent=(d?d+' kun ':'')+p(Math.floor(s/3600)%24)+':'+p(Math.floor(s/60)%60)+':'+p(s%60)}
-let ac;function chime(){try{ac=ac||new AudioContext();[659,659,659,659,659,659,659,784,523,587,659].forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+i*.3+(i>2?.15:0)+(i>5?.15:0);o.frequency.value=q;g.gain.setValueAtTime(.12,at);g.gain.exponentialRampToValueAtTime(.001,at+.45);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+.5)})}catch(e){}}
-$('gift').onclick=()=>{$('wish').hidden=false;$('gift').hidden=true;chime();if(!calm)for(let i=0;i<8;i++)setTimeout(boom,i*350);$('wish').scrollIntoView({behavior:calm?'auto':'smooth'})};
-addEventListener('resize',size);size();tick();setInterval(tick,1000);requestAnimationFrame(frame);
+const c=document.getElementById('c'),x=c.getContext('2d'),msg=document.getElementById('msg'),top_=document.getElementById('top'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const words=['baxt','omad','sevgi','mehr','opam','orzu','nur','kulgi','мир','love','joy','hope','luck','abla','amor','paz'];
+const colors=['#ffd27a','#ff7aa8','#8fe3ff','#fff6ea','#c9a6ff'];
+const scenes=[['name',"Yangi yilingiz muborak, Zarina opa!"],['year',"Yangi yil sizga sog'lik, baraka va ko'p quvonch olib kelsin."],['tree',"Orzularingiz birin-ketin amalga oshsin."],['name',"Sizdek opam borligidan xursandman."],['heart',"Men sizni yaxshi ko'raman ❤️"]];
+let W,H,P=[],S=[],scene=-1,timer,pop;
+let glow,born=0;
+const R=(a,b)=>a+Math.random()*(b-a);
+function shape(kind){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d'),cy=H*.43,cx=W/2,w=Math.min(W*.94,560);g.fillStyle=g.strokeStyle='#000';g.textAlign='center';g.textBaseline='middle';
+const fit=(t,y,max)=>{let s=200;g.font='900 '+s+'px Arial Black,Arial,sans-serif';s=Math.min(max,s*w/g.measureText(t).width);g.font='900 '+s+'px Arial Black,Arial,sans-serif';g.fillText(t,cx,y)};
+if(kind=='name'){const h=Math.min(H*.17,150);fit('ZARINA',cy-h*.45,h);fit('OPA',cy+h*.65,h)}
+else if(kind=='year')fit('2027',cy,H*.3);
+else if(kind=='tree'){const h=Math.min(H*.5,w*1.25),t=cy-h/2;[[0,.42,.25],[.2,.66,.34],[.42,.88,.43]].forEach(([a,b,k])=>{g.beginPath();g.moveTo(cx,t+h*a);g.lineTo(cx+h*k,t+h*b);g.lineTo(cx-h*k,t+h*b);g.fill()});g.fillRect(cx-h*.06,t+h*.86,h*.12,h*.14)}
+else{const s=Math.min(w/34,H*.014);g.beginPath();for(let a=0;a<6.3;a+=.05){const X=16*Math.sin(a)**3,Y=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);g.lineTo(cx+X*s,cy-Y*s)}g.fill()}
+g.globalCompositeOperation='source-in';g.fillStyle=kind=='heart'?'#ff4d7d':kind=='tree'?'#2fbf85':'#ffc14d';g.fillRect(0,0,W,H);glow=o;born=performance.now();
+const d=g.getImageData(0,0,W,H).data,pts=[];for(let j=0,r=0;j<H;j+=8,r++)for(let i=(r%2)*9;i<W;i+=18)if(d[(j*W+i|0)*4+3]>128)pts.push([i,j]);return pts}
+function go(){scene=(scene+1)%scenes.length;const[k,t]=scenes[scene],pts=shape(k).sort(()=>Math.random()-.5);
+P.forEach((p,i)=>{const q=pts[i];if(q){p.tx=q[0];p.ty=q[1];p.on=1}else{p.tx=R(0,W);p.ty=R(0,H);p.on=0}if(!calm){p.vx+=R(-9,9);p.vy+=R(-9,9)}});
+for(let i=P.length;i<pts.length;i++)P.push(make(pts[i][0],pts[i][1],1));
+msg.style.opacity=0;setTimeout(()=>{msg.textContent=t;msg.className=scene==4?'last':'';msg.style.opacity=1},calm?0:700);
+top_.textContent="Istalgan so'zga bosing";clearTimeout(timer);timer=setTimeout(go,scene==4?9000:6000)}
+function make(tx,ty,on){const i=Math.random()*words.length|0;return{x:calm?tx:R(0,W),y:calm?ty:R(0,H),tx,ty,on,vx:0,vy:0,w:words[i],c:colors[Math.random()*colors.length|0],p:R(0,7)}}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth|0;H=innerHeight|0;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);S=Array.from({length:90},()=>({x:R(0,W),y:R(0,H),r:R(.6,2.2),v:R(.3,1)}));
+P=Array.from({length:260},()=>make(R(0,W),R(0,H),0));if(scene>=0){scene--;go()}}
+function frame(t){x.fillStyle='rgba(7,4,15,.45)';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle';
+x.fillStyle='#fff';x.globalAlpha=.7;for(const s of S){s.y=(s.y+s.v)%H;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}
+if(glow){x.globalAlpha=calm?.45:Math.max(0,Math.min(.45,(t-born-600)/2500));x.drawImage(glow,0,0,W,H)}
+x.font='700 9px Arial,sans-serif';x.shadowColor='#000';x.shadowBlur=3;
+for(const p of P){if(!calm){p.vx=(p.vx+(p.tx-p.x)*.012)*.86;p.vy=(p.vy+(p.ty-p.y)*.012)*.86;p.x+=p.vx;p.y+=p.vy}else{p.x=p.tx;p.y=p.ty}
+if(!p.on){p.tx+=Math.sin(t/900+p.p)*.3;p.ty+=Math.cos(t/1100+p.p)*.3}
+x.globalAlpha=p.on?(calm?1:.75+.25*Math.sin(t/350+p.p)):.16;x.fillStyle=scene==4&&p.on?(p.p>3.5?'#ff4d7d':'#ff8fb0'):p.c;x.fillText(p.w,p.x,p.y)}
+x.shadowBlur=0;if(pop){const a=(t-(pop.t||(pop.t=t)))/1400;if(a>1)pop=null;else{x.globalAlpha=1-a;x.fillStyle='#fff';x.font='700 '+(26+a*30)+'px Georgia,serif';x.fillText(pop.w,Math.max(70,Math.min(W-70,pop.x)),pop.y-a*60)}}
+x.globalAlpha=1;requestAnimationFrame(frame)}
+let ac,song;function music(){if(song)return;try{ac=new AudioContext();const N=[659,659,659,0,659,659,659,0,659,784,523,587,659,0,0,0];let i=0;song=setInterval(()=>{const f=N[i++%N.length];if(!f)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.08,n);g.gain.exponentialRampToValueAtTime(.001,n+.7);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.75)},300)}catch(e){}}
+c.addEventListener('pointerdown',e=>{music();if(scene<0)return go();let best,d=900;for(const p of P){const q=(p.x-e.clientX)**2+(p.y-e.clientY)**2;if(q<d){d=q;best=p}}if(best)pop={w:best.w,x:best.x,y:best.y};else go()});
+addEventListener('resize',()=>{if(Math.abs(innerWidth-W)>2)size()});
+size();requestAnimationFrame(frame);
 </script>
 </body>
 </html>
